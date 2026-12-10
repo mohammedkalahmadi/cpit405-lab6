@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPIT-405 Lab 6 - Like / Dislike</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Do you like this lab?</h1>
+
+    <!-- Like / Dislike buttons, each with a counter beside it -->
+    <div class="votes">
+      <button id="like-btn" class="vote-btn like">👍 Like <span id="like-count" class="count">0</span></button>
+      <button id="dislike-btn" class="vote-btn dislike">👎 Dislike <span id="dislike-count" class="count">0</span></button>
+    </div>
+    <p id="vote-status" class="status"></p>
+
+    <!-- Comment input + submit -->
+    <form id="comment-form">
+      <input type="text" id="comment-input" placeholder="Leave a comment with your vote..." maxlength="200">
+      <button type="submit" id="submit-btn">Submit</button>
+    </form>
+
+    <!-- Comments section -->
+    <section>
+      <h2>Comments</h2>
+      <ul id="comments-list"></ul>
+    </section>
+
+    <!-- Reset -->
+    <button id="reset-btn" class="reset">Reset my vote &amp; comment</button>
+    <p id="reset-message" class="status"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

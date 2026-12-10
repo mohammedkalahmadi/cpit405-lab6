@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  color: #222;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 { margin-top: 0; font-size: 24px; }
+h2 { font-size: 18px; margin-bottom: 8px; }
+
+.votes { display: flex; gap: 12px; }
+
+.vote-btn {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.vote-btn.like    { background: #e6f4ea; color: #1e7b34; }
+.vote-btn.dislike { background: #fdecea; color: #b3261e; }
+
+.vote-btn:hover:not(:disabled) { transform: scale(1.05); }
+
+/* The button the user picked */
+.vote-btn.chosen.like    { border-color: #1e7b34; }
+.vote-btn.chosen.dislike { border-color: #b3261e; }
+
+.vote-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+.vote-btn.chosen:disabled { opacity: 1; }
+
+/* Optional: pop animation after voting */
+.pop { animation: pop 0.35s ease; }
+@keyframes pop {
+  50% { transform: scale(1.18); }
+}
+
+.count {
+  display: inline-block;
+  min-width: 28px;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+#comment-form { display: flex; gap: 8px; margin-top: 20px; }
+
+#comment-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#submit-btn, .reset {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1a73e8;
+  color: #fff;
+  cursor: pointer;
+}
+
+#submit-btn:disabled, #comment-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.reset { background: #555; margin-top: 16px; }
+
+#comments-list { list-style: none; padding: 0; margin: 0; }
+#comments-list li {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #f6f7f9;
+  border-radius: 6px;
+}
+#comments-list li.empty { color: #888; font-style: italic; background: none; padding-left: 0; }
+
+.status { min-height: 20px; color: #555; font-size: 14px; }
+
+/* Optional: responsive layout for small screens */
+@media (max-width: 480px) {
+  .votes, #comment-form { flex-direction: column; }
+}
